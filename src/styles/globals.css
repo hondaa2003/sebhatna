@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ألوان الهوية البصرية */
+    --color-primary: #4A3728;
+    --color-primary-dark: #362920;
+    --color-secondary: #D4AF37;
+    --color-accent: #556B2F;
+    --color-beige: #F5E6D3;
+    --color-beige-light: #FAF6F0;
+    --color-gold-light: #F4E4C1;
+    
+    /* ألوان النصوص */
+    --color-text-primary: #1F2937;
+    --color-text-secondary: #6B7280;
+    --color-text-muted: #9CA3AF;
+    
+    /* ألوان الخلفيات */
+    --color-bg-white: #FFFFFF;
+    --color-bg-light: #FAFAFA;
+    --color-bg-soft: #F9FAFB;
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-white text-[var(--color-text-primary)];
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    direction: rtl;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl;
+    font-weight: 800;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl;
+    font-weight: 700;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+    font-weight: 700;
+  }
+  
+  h4 {
+    @apply text-xl md:text-2xl;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[var(--color-primary)] text-white px-8 py-3 rounded-lg 
+           hover:bg-[var(--color-primary-dark)] transition-all duration-300
+           shadow-md hover:shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-[var(--color-secondary)] text-[var(--color-primary)] px-8 py-3 rounded-lg 
+           hover:bg-[var(--color-gold-light)] transition-all duration-300
+           shadow-md hover:shadow-lg;
+  }
+  
+  .card-elegant {
+    @apply bg-white rounded-2xl shadow-sm hover:shadow-xl 
+           transition-all duration-300 overflow-hidden
+           border border-gray-100;
+  }
+  
+  .islamic-pattern {
+    background-image: 
+      radial-gradient(circle at 20px 20px, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+      radial-gradient(circle at 60px 60px, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-gold-light) 100%);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
